@@ -32,7 +32,7 @@ Telecom markets are competitive; annual churn often sits in the **15–25%** ran
 |------|-----------|
 | Target definition | Churn label from behavioral silence in churn month(s) |
 | Scope | Restrict modeling to **high-value customers** |
-| Imbalance | SMOTE (see notebook) |
+| Imbalance | SMOTE |
 | Scaling | RobustScaler |
 | Feature selection | RFE with logistic regression; coefficient interpretation |
 | Alternative models | Decision trees, Random Forest, XGBoost (for comparison) |
@@ -52,7 +52,7 @@ Telecom markets are competitive; annual churn often sits in the **15–25%** ran
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn · statsmodels · imbalanced-learn (SMOTE) · XGBoost · Matplotlib · Seaborn
+Python · pandas · NumPy · scikit-learn · statsmodels · imbalanced-learn · XGBoost · Matplotlib · Seaborn
 
 ---
 
