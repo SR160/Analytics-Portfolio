@@ -22,12 +22,12 @@ Support organizations receive large volumes of free-text complaints. Manual tria
 
 ## Methodology
 
-1. **Data loading** — ingest JSON complaints (e.g. `complaints-2021-05-14_08_16.json`), normalize to a flat DataFrame.  
+1. **Data loading** — ingest JSON complaints (`complaints-2021-05-14_08_16.json`), normalize to a flat DataFrame.  
 2. **Text preprocessing** — cleaning, tokenization, stopwords, lemmatization (NLTK + **spaCy** `en_core_web_sm`).  
 3. **EDA** — length distributions, word clouds, exploratory plots (**Plotly**, Seaborn).  
-4. **Feature extraction** — sparse text representations (e.g. **TF-IDF** / count-based pipelines as in the notebook).  
+4. **Feature extraction** — sparse text representations (**TF-IDF** / count-based pipelines as in the notebook).  
 5. **Topic modeling** — **NMF** to extract topics; interpret top terms per topic and align topics to the five business categories.  
-6. **Supervised learning** — train classifiers (e.g. **logistic regression**, **decision tree**, **random forest**) on the topic-assigned labels.  
+6. **Supervised learning** — train classifiers (**logistic regression**, **decision tree**, **random forest**) on the topic-assigned labels.  
 7. **Evaluation** — multi-class **accuracy**, precision/recall/F1 per class; train vs test comparison to monitor generalization.
 
 ---
