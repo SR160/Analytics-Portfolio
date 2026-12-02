@@ -87,7 +87,7 @@ These figures come from the analytical notebooks; re-run to reproduce on your da
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · RFM · lift/gain analysis · logistic regression · decision trees · gradient boosting · collaborative filtering · hybrid recommendation evaluation  
+Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · RFM · lift and gain analysis · logistic regression · decision trees · gradient boosting · collaborative filtering · hybrid recommendation evaluation  
 
 ---
 
