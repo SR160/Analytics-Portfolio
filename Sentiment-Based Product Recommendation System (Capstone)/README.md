@@ -4,7 +4,7 @@
 
 End-to-end **e-commerce personalization** prototype for an “Ebuss”-style retailer: combine **review text sentiment**, **ratings**, and **collaborative filtering** so recommendations reflect not only *what similar users bought* but also *how people feel about those products*.
 
-The repository includes a **full analytical notebook**, serialized **models**, sample data, and a **Flask** web UI suitable for local demos or cloud deployment (Heroku-style `Procfile` included).
+The repository includes a **full analytical notebook**, serialized **models**, sample data, and a **Flask** web UI suitable for local demos or cloud deployment (Heroku `Procfile` included).
 
 ---
 
@@ -19,7 +19,7 @@ Pure collaborative filtering can surface items that are **popular or similar** b
 | Stage | Description |
 |-------|-------------|
 | **Data sourcing & NLP** | Load product review data; clean and preprocess text; exploratory plots |
-| **Sentiment modeling** | TF-IDF features; compare classifiers (e.g. logistic regression, tree ensembles, Naive Bayes); handle imbalance (**SMOTE**); persist best model |
+| **Sentiment modeling** | TF-IDF features; compare classifiers (logistic regression, tree ensembles, Naive Bayes); handle imbalance (**SMOTE**); persist best model |
 | **Recommendations** | User–item rating matrix; similarity / distance–based collaborative scores; top-N candidate generation |
 | **Sentiment reranking** | Take top collaborative candidates per user, score review sentiment, and select a diverse **top-5** list with fallbacks when text is sparse |
 | **Deployment** | Flask app + HTML template; `model.py` loads pickles and serves `get_recommendations(username)` |
@@ -39,7 +39,7 @@ The serving logic (see `Deployment/model.py`) roughly:
 - **Sentiment model:** After TF-IDF features, **grid-searched** classifiers in the notebook rank **logistic regression highest** on held-out data (**~88.9% accuracy**, **~91.7% sensitivity** on the positive class, **~65.7% specificity** in the saved run), with **Random Forest (~85.2%)**, **XGBoost (~88.3%)**, and **Naive Bayes (~84.0%)** trailing—logistic regression is selected as the production sentiment scorer for overall balance.
 - **Collaborative filtering:** **User-based** collaborative filtering **outperforms item-based** on the notebook metric (**RMSE ≈ 2.46** vs **≈ 3.58** on normalized ratings), so the **user–item** matrix in the app reflects the stronger approach.
 - **Hybrid logic:** For each known user, the system pulls **top-20 collaborative** candidates, **re-ranks with review sentiment**, and returns **five** diverse product recommendations (with rating-based fallback when review text is thin).
-- **Shippable demo:** **Flask + HTML** UI and **pickled** artifacts under `Deployment/`, plus a **Heroku-style `Procfile`**, document a path from experiment to a small hosted prototype.
+- **Shippable demo:** **Flask + HTML** UI and **pickled** artifacts under `Deployment/`, plus a **Heroku `Procfile`**, document a path from experiment to a small hosted prototype.
 
 Figures above come from executed cells in `Sentiment_based_Recommendation_System_Full_Notebook.ipynb`; re-run training if you change data or random seeds.
 
@@ -103,7 +103,7 @@ Then open the URL shown in the terminal (defaults to Flask dev server). Submit a
 
 - `Logistic_Regression_best_model.pkl` — sentiment classifier  
 - `features.pkl` — fitted vectorizer or compatible feature object  
-- `user_final_rating.pkl` — user–item score matrix (pandas-friendly)  
+- `user_final_rating.pkl` — user–item score matrix  
 - `data.pkl` — processed tabular data with combined review text  
 
 
